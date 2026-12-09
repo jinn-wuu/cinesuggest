@@ -1,0 +1,212 @@
+CINESUGGEST  -  DATABASE SETUP (XAMPP, Windows / Mac / Linux)
+==============================================================
+
+1. Start XAMPP and turn ON both "Apache" and "MySQL".
+
+2. Copy this whole folder to the XAMPP web folder and name it  cinesuggest
+      Windows : C:\xampp\htdocs\cinesuggest
+      Mac     : /Applications/XAMPP/htdocs/cinesuggest
+      Linux   : /opt/lampp/htdocs/cinesuggest
+
+3. Create the database:
+      - Open  http://localhost/phpmyadmin
+      - Click the  Import  tab  ->  Choose file  ->  select  database.sql  ->  Go
+      (This creates the database "cinesuggest" with all tables, the movies and some sample users.
+       Importing again later resets everything to a fresh state.)
+
+4. Open the website:   http://localhost/cinesuggest/index.html
+      Do not double-click the .html files. The site needs Apache (PHP) to talk to the database.
+
+5. If your MySQL has a password, open  api/config.php  and change DB_PASS.
+      XAMPP default is user "root" with an empty password, so most people change nothing.
+
+
+THE SITE SHOWS A RED BANNER ("Cannot use the database ...")  /  SOMETHING DOES NOT WORK
+----------------------------------------------------------------------------------------
+Open this page, it checks everything and tells you what to fix, in plain words:
+      http://localhost/cinesuggest/tools/check.php
+(if Apache runs on another port, write it, for example  http://localhost:8081/cinesuggest/tools/check.php )
+The usual reasons, in this order:
+  1. MySQL is not started.  XAMPP Control Panel -> press Start next to MySQL until it is green.
+  2. database.sql was never imported.  phpMyAdmin -> Import tab -> choose database.sql -> Go.
+  3. MySQL has a password.  Write it in api/config.php:  define('DB_PASS', ... ?: 'yourpassword');
+  4. MySQL runs on another port (3307 ...).  The site tries 3306 to 3309 by itself. For any other port set DB_PORT in api/config.php.
+  5. An old database.  Open tools/upgrade-database.php (keeps all data).
+phpMyAdmin may show "Access denied for user 'pma'@'localhost'" and "controluser ... failed". That is a setting
+of phpMyAdmin itself, it has nothing to do with this website, and the import still works. You can ignore it.
+Always open the website through the address  http://localhost/cinesuggest/  (with your port if needed),
+never by double-clicking the .html files.
+
+
+WHAT IS STORED IN THE DATABASE
+------------------------------
+users             email, hashed password, unique username, role (user / admin), blocked or not, 2-step login key (admins), created / last login time
+genres, movies    genres and movies (year, genre, rating, rating source, Rotten Tomatoes score, runtime, emoji, poster and trailer link)
+movie_moods       mood of each movie  (feel-good, light, intense)
+movie_occasions   best occasion       (family, late, short)
+likes             a row is ADDED when a user likes a movie and DELETED when the like is removed
+watchlist         "watch later" or "already watched", one row per user per movie
+ratings           1 to 5 stars, one rating per user per movie (changing a rating updates the row)
+rooms             private voting rooms (code, name, owner)
+room_movies       the movies a room votes on
+room_members      who joined which room
+room_votes        one vote per user per room (can be changed)
+chat_messages     World chat messages (the latest 1000 are kept)
+login_attempts    wrong password tries, used to block guessing after 5 tries in 15 minutes
+admin_log         everything an admin changed: who, what and when
+
+Views:   v_liked (a like or a 4-5 star rating)   and   v_movie_stats (likes and average stars of each movie)
+
+
+MAKE YOURSELF AN ADMIN (one time)
+---------------------------------
+The "Admin" link only appears in the top menu for accounts that are admins. Nobody is an admin at the start.
+1. Open the website and create your own account (login page -> "New here? Create an account").
+2. Open this address once:   http://localhost/cinesuggest/tools/make-admin.php
+   - It first checks that the database has the admin tables (if not, it tells you to import the newest database.sql).
+   - Then press "Make admin" next to your account.
+3. Back on the website press Ctrl+F5. An "Admin" link appears in the top menu (or open admin.html).
+4. The first time you open the Admin panel it asks you to set up 2-step login (see the next section).
+(Other way: in phpMyAdmin, SQL tab:   UPDATE users SET role = 'admin' WHERE email = 'you@gmail.com';  )
+That tool works only on your own computer and only while there is no admin yet. More admins are made later from
+the Admin panel (Users -> Make admin).
+
+2-STEP LOGIN FOR ADMINS (authenticator app)
+-------------------------------------------
+Even with the right password, an admin cannot open the Admin panel without a 6-digit code from the admin's phone.
+Set up (once):
+  1. Install  Google Authenticator, Microsoft Authenticator or Authy  on your phone.
+  2. Open admin.html while logged in as admin and press START. A setup key is shown.
+  3. In the app: + -> "Enter a setup key". Account: CineSuggest. Key: the one on the screen (time-based).
+  4. Type the 6 digits the app shows and press FINISH SET UP.
+After that: every time you open the Admin panel (and every 60 minutes) it asks for the current 6 digits.
+  - A code works only once. 5 wrong codes lock the check for 15 minutes.
+  - The button "Lock panel" in the Admin menu locks it at once.
+  - Lost the phone?  In a terminal on your computer run:   php tools/reset-2fa.php your@email.com
+    Then open the Admin panel and set up again with a new key.
+  - To change the 60 minutes, edit ADMIN_SESSION_SECONDS in api/config.php.
+
+
+MOVIE PICTURES (poster) FROM THE ADMIN PANEL
+--------------------------------------------
+Admin -> Movies -> "+ ADD MOVIE" or Edit:
+  - "Choose a picture from your computer": JPG, PNG or WebP, up to 2 MB, at least 100 x 100 pixels.
+    The picture is saved in the folder  uploads/posters/  and shown everywhere on the website.
+    (Linux / Mac: the folder must be writable by the web server. On Windows XAMPP nothing is needed.)
+  - Or paste a picture link. It must be the link of the PICTURE itself, not of a web page:
+      1. Find the poster on the internet and open the picture on its own (click it until it opens big).
+      2. Right-click the picture -> "Copy image address"  (phone: press and hold the picture).
+      3. Paste it in the "picture link" box. It starts with https:// and usually ends with .jpg, .png or .webp.
+    The box checks the link at once: "Picture found" (green) or an explanation (red). It also cleans up
+    a pasted Google Images address, a pasted <img src="..."> tag and a link without https://.
+    Links up to 500 characters are allowed (run tools/upgrade-database.php once if your database is older).
+    Pictures from TMDB look like  https://image.tmdb.org/t/p/w500/xxxx.jpg
+    Not a picture link: IMDb / Wikipedia pages, YouTube links. If a site does not allow its pictures on other
+    websites, the picture will not show: use "Choose a picture from your computer" for that one.
+  - No picture? Nothing to do. A designed poster (title, genre, year and rating) is drawn automatically, for every
+    movie, also for movies you add yourself. The preview next to the picture field shows it.
+  - "Remove picture" goes back to the designed poster. Replacing or deleting a picture deletes the old file.
+  - Other file types (SVG, PHP, text ...) are refused on purpose.
+
+UPGRADING AN OLD DATABASE WITHOUT LOSING DATA
+---------------------------------------------
+Importing database.sql again resets everything. If you already have users, likes and ratings, open this instead:
+   http://localhost/cinesuggest/tools/upgrade-database.php
+It only adds the missing columns and tables (safe to run again and again).
+
+Admins can add / edit / delete movies, block or delete users, make other admins, delete ratings,
+chat messages and rooms, and read the admin log. Normal users cannot open the admin pages, even with the link.
+
+
+ADD MORE MOVIES (100s, automatic)
+---------------------------------
+The database starts with 19 movies. To add many more from TMDB (title, year, genre, runtime, poster, trailer,
+mood and occasion), after you added your TMDB key (steps are in the section "REAL MOVIE POSTERS AND TRAILERS" below):
+   http://localhost/cinesuggest/tools/import-movies.php?n=150
+n = how many NEW movies (1 to 500). Half are the best rated Hindi movies, half the best rated of all languages.
+Run it again any time to add more. Movies already in the database are skipped.
+Rating on the site: normally the TMDB rating (shown as "TMDB"). For the real IMDb rating and the Rotten Tomatoes
+score also get a free key from  https://www.omdbapi.com/apikey.aspx  and paste it in api/config.php (OMDB_API_KEY).
+Then imported movies show "IMDb".
+
+
+WHICH FILE DOES WHAT  (folder api/)
+-----------------------------------
+config.php      database login + TMDB / OMDb keys + shared helper functions
+boot.php        sends movies, the logged-in user, likes, watchlist and ratings to every page
+auth.php        create account, login, logout, choose username (unique)
+likes.php       like / remove like
+watchlist.php   watch later / watched
+ratings.php     rate a movie
+recommend.php   "Users who also liked" (counted by the database)
+trending.php    movies most liked, rated and saved in the last 7 days
+tonight.php     "What should I watch tonight?" quiz
+profile.php     numbers, ratings and rooms for the My profile page
+rooms.php       create room, join with code, vote, delete room
+chat.php        read and send World chat messages
+admin.php       everything the admin panel does, including picture upload (admins only, after the 2-step code)
+admin2fa.php    2-step login for admins (set up, check the 6-digit code, lock)
+
+Pages: index (Browse) / genres / tonight / also-liked / group-watch / profile / admin / login / about
+Tools: tools/check.php (what is wrong?), tools/upgrade-database.php (add new tables and columns, keeps data), tools/reset-2fa.php (lost phone), tools/make-admin.php (first admin), tools/fetch-posters.php (real posters + trailers), tools/import-movies.php (add many movies)
+
+
+REAL MOVIE POSTERS AND TRAILERS (automatic, free)
+-------------------------------------------------
+The website shows designed posters until real ones are added. To get the real posters and the official
+YouTube trailers for all movies in one go, use TMDB (themoviedb.org), a free movie database:
+
+  1. Make a free account on  https://www.themoviedb.org/signup
+  2. Open  Settings -> API  and request an API key (choose "Developer", a student / personal project is fine).
+     Copy the  "API Key"  (the short one, not the long "Read Access Token").
+  3. Open  api/config.php  and paste the key:      define('TMDB_API_KEY', getenv('CS_TMDB_KEY') ?: 'PASTE_YOUR_KEY_HERE');
+  4. Open this address once:   http://localhost/cinesuggest/tools/fetch-posters.php
+     It prints one line for every movie and fills poster_url and trailer_url in the database.
+  5. Press Ctrl+F5 on the website. Real posters appear, and the movie popup gets a "PLAY TRAILER" button.
+
+Notes
+  - Movies that already have a poster or trailer are skipped. Add  ?force=1  to the address to replace all.
+  - The tool only works on your own computer (localhost) and needs internet.
+  - The posters are loaded from TMDB's servers, so the website needs internet to show them. If a poster cannot load,
+    the designed poster is shown instead.
+  - TMDB asks for a credit, it is already written on the About page.
+  - You can also set one movie by hand in phpMyAdmin (SQL tab), for example:
+      UPDATE movies SET trailer_url = 'https://www.youtube.com/watch?v=VIDEO_ID' WHERE title = 'Inception';
+      UPDATE movies SET poster_url  = 'posters/inception.jpg'                    WHERE title = 'Inception';
+    (posters/inception.jpg means a file you put in the posters folder.)
+
+
+HANDY QUERIES FOR YOUR REPORT / VIVA
+------------------------------------
+-- Most liked movies
+SELECT m.title, COUNT(*) AS likes FROM likes l JOIN movies m ON m.id = l.movie_id GROUP BY m.id ORDER BY likes DESC;
+
+-- Average user rating of each movie
+SELECT * FROM v_movie_stats ORDER BY avg_stars DESC;
+
+-- Movies of one genre
+SELECT m.title, m.release_year FROM movies m JOIN genres g ON g.id = m.genre_id WHERE g.name = 'Thriller';
+
+-- Vote count in every room
+SELECT r.code, m.title, COUNT(v.user_id) AS votes
+FROM rooms r JOIN room_movies rm ON rm.room_id = r.id JOIN movies m ON m.id = rm.movie_id
+LEFT JOIN room_votes v ON v.room_id = r.id AND v.movie_id = m.id GROUP BY r.id, m.id ORDER BY r.code, votes DESC;
+
+-- Remove the sample users (keeps real users)
+DELETE FROM users WHERE email LIKE '%@sample.cinesuggest';
+
+
+SECURITY CHECKLIST (read this before sharing the website with other people)
+---------------------------------------------------------------------------
+- Admin = full control, so give the admin account a long password that you use nowhere else (not your Gmail one).
+  The admin panel also needs the 6-digit code from your phone (2-step login, see above).
+- Passwords are saved hashed and must be 8+ characters. After 5 wrong tries an email is locked for 15 minutes.
+- Nobody can make themselves an admin from the website. Only an existing admin (Admin panel -> Users) or the
+  tools/make-admin.php page on your own computer can do it.
+- The tools in the folder tools/ only work at http://localhost/... They refuse requests that come through
+  ngrok, Cloudflare or any shared link. Still, when you put the website on real hosting, DELETE the tools folder.
+- Do not leave an admin session open on a shared computer. Press SIGN OUT (profile page) when you are done.
+- Online hosting: use https:// (free on most hosts), and change DB_USER / DB_PASS in api/config.php to a
+  database user that has a strong password.
+- Look at the Admin panel -> Logins page now and then. Many wrong tries for one email means someone is guessing.
+

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CineSuggest – Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d10;--bg2:#12171c;--card:#1a2129;--ink:#eceff2;--mute:#8f9aa6;--peach:#ff6a1a;--mint:#c9a24a;--lilac:#3f6fa8;--butter:#ffb066;--line:rgba(255,255,255,.12);--on:#140a02;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Oswald,"Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-size:28px;text-decoration:none;margin-right:auto;border-left:6px solid var(--peach);padding-left:10px}
+nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:600}
+nav a:not(.logo):hover,nav a.active{color:var(--peach)}
+.btn{border:0;border-radius:3px;padding:11px 24px;font:600 16px Oswald,sans-serif;letter-spacing:.06em;cursor:pointer;background:var(--peach);color:var(--on);transition:transform .15s,background .15s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--butter);transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,.pick:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.hero{position:relative;padding:70px 0 34px;isolation:isolate}
+.hero h1{font-size:clamp(46px,9vw,104px);max-width:11ch;text-transform:uppercase}
+.hero p{max-width:52ch;color:var(--mute);font-size:18px;margin:18px 0 24px}
+.search{display:flex;gap:10px;max-width:540px}
+.search input{flex:1;min-width:0;border-radius:3px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;font:inherit}
+.filters{margin:30px 0 8px;display:grid;gap:12px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow b{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.05em;color:var(--mute);min-width:96px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:3px;padding:7px 16px;font:600 15px Barlow,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.chip:hover{border-color:var(--peach);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:22px;padding-bottom:60px}
+.poster{border-radius:4px;aspect-ratio:2/3;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#f2f4f6;position:relative;overflow:hidden;border-bottom:4px solid var(--peach);animation:pop .4s ease-out both;transition:transform .2s}
+.poster:hover{transform:translateY(-6px)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+.poster .em{position:absolute;top:34px;left:0;right:0;text-align:center;font-size:84px;opacity:.28;filter:grayscale(1)}
+.poster h3{font-size:22px;text-transform:uppercase}
+.poster small{font-weight:600;color:#c3cad1}
+.star{position:absolute;top:10px;right:10px;background:var(--peach);color:var(--on);border-radius:2px;padding:2px 8px;font:700 13px Barlow,sans-serif}
+.empty{grid-column:1/-1;padding:30px;border:2px dashed var(--line);border-radius:4px;text-align:center;color:var(--mute)}
+.count{color:var(--mute);margin:14px 0 0}
+section{padding:60px 0}
+section.alt{background:var(--bg2)}
+.pagehead{padding:50px 0 10px}
+h2{font-size:clamp(30px,5vw,50px);margin-bottom:8px;text-transform:uppercase}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 22px}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pick{border-radius:3px;padding:10px 16px;background:var(--card);color:var(--ink);font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;border:2px solid var(--line)}
+.pick[aria-pressed="true"]{background:var(--peach);color:var(--on);border-color:var(--peach)}
+.rec{display:grid;gap:10px;max-width:640px}
+.recrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--card);border-left:4px solid var(--mint);border-radius:3px;padding:12px 16px;animation:pop .4s both}
+.recrow .e{font-size:28px;filter:grayscale(1)}
+.bar{height:8px;border-radius:1px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--peach);transition:width .6s}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.frow b{min-width:100%}}
+.room{background:var(--card);border-radius:4px;padding:24px;border:2px solid var(--line);border-top:5px solid var(--peach)}
+.code{font:700 38px Oswald,sans-serif;letter-spacing:.16em;color:var(--mint)}
+.vote{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin:14px 0}
+.vote button{grid-column:1/-1;text-align:left;border:0;background:none;color:var(--ink);font:600 17px Oswald,sans-serif;letter-spacing:.03em;cursor:pointer;padding:0}
+.vote .bar{grid-column:1;margin:0;height:12px}
+.vote span{font-weight:700}
+.win{color:var(--peach)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.feat div{background:var(--card);border-radius:3px;padding:18px;border-top:3px solid var(--peach)}
+.feat h3{font-size:21px;margin-bottom:4px;text-transform:uppercase}.feat p{margin:0;color:var(--mute);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.stack span{border:2px solid var(--mint);color:var(--mint);border-radius:3px;padding:4px 14px;font-weight:700;font-size:14px}
+footer{padding:36px 0 44px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+nav a.btn{color:var(--on)}
+nav a.btn:hover,nav a.btn.active{color:var(--on)}
+.field{width:100%;border-radius:3px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 16px;font:inherit;margin-bottom:14px}
+.field:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+
+html{background:var(--bg)}
+section.alt{background:rgba(18,23,28,.72)!important;backdrop-filter:blur(2px)}
+
+#wall,#wallfade{position:fixed;z-index:-1;pointer-events:none}
+#wall{inset:-22%;display:flex;flex-direction:column;justify-content:center;gap:14px;transform:rotate(-8deg);opacity:.5;overflow:hidden}
+#wallfade{inset:0;background:radial-gradient(ellipse at 28% 32%,rgba(10,13,16,.88),rgba(10,13,16,.45) 60%),linear-gradient(180deg,rgba(10,13,16,.72),rgba(10,13,16,.6) 45%,rgba(10,13,16,.92))}
+.wrow{display:flex;gap:14px;width:max-content}
+.wt{flex:none;width:130px;height:190px;border-radius:4px;border-bottom:4px solid var(--peach);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#f2f4f6}
+.wt i{position:absolute;top:38px;left:0;right:0;text-align:center;font-size:58px;font-style:normal;opacity:.35;filter:grayscale(1)}
+.wt span{font:700 15px/1.05 Oswald,sans-serif;text-transform:uppercase}
+.wt b{position:absolute;top:8px;right:8px;background:var(--peach);color:var(--on);font:700 11px Barlow,sans-serif;padding:1px 6px;border-radius:2px}
+@media(max-width:600px){.wt{width:100px;height:146px}.wt i{font-size:44px;top:28px}.wt span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.wrow{animation:none!important}}
+nav a:not(.logo){font-size:15px}
+nav a.btn{padding:9px 16px!important;font-size:14px!important;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div><div id="wallfade" aria-hidden="true"></div>
+<div class="wrap">
+<nav>
+  <a class="logo" href="index.html">CineSuggest</a>
+  <a href="index.html">Browse</a>
+  <a href="genres.html">Genres</a>
+  <a href="tonight.html">Tonight</a>
+  <a href="also-liked.html">Also liked</a>
+  <a href="group-watch.html">Group watch</a>
+  <a href="about.html">About</a>
+  <a class="btn" href="login.html">SIGN IN</a>
+</nav>
+</div>
+<script src="api/boot.php"></script>
+<script src="cs.js"></script>
+<section><div class="wrap" style="max-width:460px">
+  <h2 id="ltitle">Sign in</h2>
+  <p class="sub" id="lsub">Sign in to like movies, rate them, vote in group rooms and chat.</p>
+  <form class="room" id="lform" action="#" onsubmit="return false">
+    <input class="field" id="em" type="email" placeholder="Email" aria-label="Email" required>
+    <input class="field" id="pw" type="password" placeholder="Password" aria-label="Password" required minlength="8" autocomplete="current-password">
+    <label style="display:flex;gap:8px;align-items:center;margin:-4px 0 12px;font-size:14px;color:var(--mute);cursor:pointer"><input type="checkbox" id="showpw"> Show password</label>
+    <p class="sub" id="lhint" style="font-size:14px;margin:0 0 14px"></p>
+    <div id="lmsg" aria-live="polite" style="min-height:24px;margin-bottom:10px;font-weight:600"></div>
+    <button class="btn" id="lgo" type="submit">LOGIN</button>
+    <button class="btn" id="lswitch" type="button" style="background:transparent;color:var(--ink);border:2px solid var(--line);display:block;margin:12px 0 0"></button>
+  </form>
+  <form class="room" id="uform" action="#" onsubmit="return false" hidden>
+    <h3 id="utitle" style="font-size:28px;margin-bottom:8px">Choose your username</h3>
+    <p class="sub" style="font-size:15px;margin-bottom:12px">This name is shown in chat, ratings and voting rooms. It must be unique. 3 to 20 characters: letters, numbers, _ or . and it must start with a letter.</p>
+    <input class="field" id="un" maxlength="20" autocomplete="off" placeholder="for example movie_fan" aria-label="Username" style="margin-bottom:8px">
+    <div id="umsg" aria-live="polite" style="min-height:24px;margin-bottom:10px;font-weight:600"></div>
+    <button class="btn" type="submit">SAVE USERNAME</button>
+    <button class="btn" id="ucancel" type="button" hidden style="background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:8px">CANCEL</button>
+  </form>
+  <div class="room" id="lin" hidden>
+    <h3 id="who" style="font-size:28px;margin-bottom:14px"></h3>
+    <a class="btn" href="index.html">GO TO BROWSE</a>
+    <button class="btn" id="chg" type="button" style="background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:8px">CHANGE USERNAME</button>
+    <button class="btn" id="out" type="button" style="background:transparent;color:var(--ink);border:2px solid var(--line);margin:8px 0 0">SIGN OUT</button>
+  </div>
+</div></section>
+<script>
+(function(){
+const $=id=>document.getElementById(id),f=$('lform'),uf=$('uform'),box=$('lin');let editing=false,t;
+const bad=m=>'<span style="color:#ff8a7a">'+esc(m)+'</span>',good=m=>'<span style="color:var(--mint)">'+esc(m)+'</span>';
+function done(){const nx=new URLSearchParams(location.search).get('next');location.href=/^[a-z-]+\.html(\?join=[A-Za-z0-9-]{1,10})?$/.test(nx||'')?nx:'index.html';}
+function paint(){
+  const u=CS.user(),need=CS.needsUsername();
+  $('ltitle').textContent=u?'Your account':(mode==='register'?'Create your account':'Sign in');f.hidden=!!u;uf.hidden=!(u&&(need||editing));box.hidden=!(u&&!need&&!editing);$('lsub').hidden=!!u;
+  if(u&&!need)$('who').textContent='👤 Signed in as '+u.name;
+  if(u&&(need||editing)){$('utitle').textContent=need?'Choose your username':'Change your username';$('ucancel').hidden=need;$('un').value=need?'':u.name;$('umsg').textContent='';}
+}
+let mode='login';
+function setMode(m){
+  mode=m;const reg=m==='register';
+  $('ltitle').textContent=reg?'Create your account':'Sign in';
+  $('lgo').textContent=reg?'CREATE ACCOUNT':'LOGIN';
+  $('lswitch').textContent=reg?'Already have an account? Log in':'New here? Create an account';
+  $('pw').autocomplete=reg?'new-password':'current-password';
+  $('lhint').textContent=reg
+    ?'Use any email you can remember and make up a NEW password for this site (at least 8 characters, not something easy like 12345678). Do not use your Gmail or bank password. We never send emails or look inside your inbox.'
+    :'CineSuggest has its own accounts. First time here? Press "New here? Create an account". Your Gmail password will not work unless you made the same password here.';
+}
+async function go(kind){
+  if(!f.reportValidity())return;
+  $('lmsg').textContent='';
+  try{await CS[kind]($('em').value.trim(),$('pw').value);}
+  catch(e){
+    if(kind==='login'&&/no account/i.test(e.message)){setMode('register');$('lmsg').innerHTML=bad('No account with this email yet. We switched to "Create your account". Press CREATE ACCOUNT to sign up.');return;}
+    $('lmsg').innerHTML=bad(e.message);return;}
+  if(CS.needsUsername())paint();else done();
+}
+$('showpw').addEventListener('change',()=>{$('pw').type=$('showpw').checked?'text':'password';});
+$('lswitch').onclick=()=>{$('lmsg').textContent='';setMode(mode==='login'?'register':'login');};
+setMode('login');
+f.addEventListener('submit',e=>{e.preventDefault();go(mode);});
+$('un').addEventListener('input',()=>{clearTimeout(t);const v=$('un').value.trim();if(!v){$('umsg').textContent='';return;}
+  const fe=CS.usernameFormat(v);if(fe){$('umsg').innerHTML=bad(fe);return;}
+  t=setTimeout(async()=>{try{const m=await CS.checkUsername(v);if($('un').value.trim()===v)$('umsg').innerHTML=m?bad(m):good('Available ✔');}catch(e){}},250);});
+uf.addEventListener('submit',async e=>{e.preventDefault();const need=CS.needsUsername();
+  try{await CS.setUsername($('un').value.trim());}catch(err){$('umsg').innerHTML=bad(err.message);return;}
+  editing=false;if(need)done();else paint();});
+$('chg').onclick=()=>{editing=true;paint();};
+$('ucancel').onclick=()=>{editing=false;paint();};
+$('out').onclick=async()=>{try{await CS.logout();}catch(e){}location.reload();};
+document.addEventListener('DOMContentLoaded',paint);
+})();
+</script>
+<footer><div class="wrap">
+  CineSuggest · Built by Saransh Gupta, Shivesh Tiwari and Rushil Chauhan · Guided by Panam Shah<br>
+  IMCA Integrated Programme, Lokjagruti Kendra University, Ahmedabad
+</div></footer>
+<script>
+/* movie poster wall (OTT style) */
+(function(){
+const D=[["3 Idiots","🎓",330,"8.4"],["Zindagi Na Milegi Dobara","🏖️",190,"8.1"],["Andhadhun","🎹",270,"8.2"],["Coco","💀",20,"8.4"],["Inception","🌀",250,"8.8"],["Interstellar","🚀",225,"8.7"],["Parasite","🏠",350,"8.5"],["Spider-Verse","🕷️",300,"8.4"],["The Dark Knight","🦇",265,"9.0"],["Paddington 2","🧸",35,"7.8"],["Inside Out","🧠",45,"8.1"],["Grand Budapest Hotel","🏨",15,"8.1"]];
+const wall=document.getElementById('wall');
+for(let r=0;r<9;r++){
+  const row=document.createElement('div');row.className='wrow'+(r%2?' rev':'');
+  row.style.transform='translateX(-'+((r*53)%144)+'px)';
+  let h='';
+  for(let k=0;k<2;k++)for(let i=0;i<D.length;i++){const d=D[(i+r*5)%D.length];
+    h+='<div class="wt" style="background:linear-gradient(160deg,hsl('+d[2]+' 28% 30%),hsl('+(d[2]+20)+' 30% 10%))"><b>⭐ '+d[3]+'</b><i>'+d[1]+'</i><span>'+d[0]+'</span></div>';}
+  row.innerHTML=h;wall.appendChild(row);
+}
+})();
+</script>
+</body></html>

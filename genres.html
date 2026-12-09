@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genres – CineSuggest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d10;--bg2:#12171c;--card:#1a2129;--ink:#eceff2;--mute:#8f9aa6;--peach:#ff6a1a;--mint:#c9a24a;--lilac:#3f6fa8;--butter:#ffb066;--line:rgba(255,255,255,.12);--on:#140a02;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Oswald,"Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-size:28px;text-decoration:none;margin-right:auto;border-left:6px solid var(--peach);padding-left:10px}
+nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:600}
+nav a:not(.logo):hover,nav a.active{color:var(--peach)}
+.btn{border:0;border-radius:3px;padding:11px 24px;font:600 16px Oswald,sans-serif;letter-spacing:.06em;cursor:pointer;background:var(--peach);color:var(--on);transition:transform .15s,background .15s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--butter);transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,.pick:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.hero{position:relative;padding:70px 0 34px;isolation:isolate}
+.hero h1{font-size:clamp(46px,9vw,104px);max-width:11ch;text-transform:uppercase}
+.hero p{max-width:52ch;color:var(--mute);font-size:18px;margin:18px 0 24px}
+.search{display:flex;gap:10px;max-width:540px}
+.search input{flex:1;min-width:0;border-radius:3px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;font:inherit}
+.filters{margin:30px 0 8px;display:grid;gap:12px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow b{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.05em;color:var(--mute);min-width:96px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:3px;padding:7px 16px;font:600 15px Barlow,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.chip:hover{border-color:var(--peach);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:22px;padding-bottom:60px}
+.poster{border-radius:4px;aspect-ratio:2/3;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#f2f4f6;position:relative;overflow:hidden;border-bottom:4px solid var(--peach);animation:pop .4s ease-out both;transition:transform .2s}
+.poster:hover{transform:translateY(-6px)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+.poster .em{position:absolute;top:34px;left:0;right:0;text-align:center;font-size:84px;opacity:.28;filter:grayscale(1)}
+.poster h3{font-size:22px;text-transform:uppercase}
+.poster small{font-weight:600;color:#c3cad1}
+.star{position:absolute;top:10px;right:10px;background:var(--peach);color:var(--on);border-radius:2px;padding:2px 8px;font:700 13px Barlow,sans-serif}
+.empty{grid-column:1/-1;padding:30px;border:2px dashed var(--line);border-radius:4px;text-align:center;color:var(--mute)}
+.count{color:var(--mute);margin:14px 0 0}
+section{padding:60px 0}
+section.alt{background:var(--bg2)}
+.pagehead{padding:50px 0 10px}
+h2{font-size:clamp(30px,5vw,50px);margin-bottom:8px;text-transform:uppercase}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 22px}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pick{border-radius:3px;padding:10px 16px;background:var(--card);color:var(--ink);font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;border:2px solid var(--line)}
+.pick[aria-pressed="true"]{background:var(--peach);color:var(--on);border-color:var(--peach)}
+.rec{display:grid;gap:10px;max-width:640px}
+.recrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--card);border-left:4px solid var(--mint);border-radius:3px;padding:12px 16px;animation:pop .4s both}
+.recrow .e{font-size:28px;filter:grayscale(1)}
+.bar{height:8px;border-radius:1px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--peach);transition:width .6s}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.frow b{min-width:100%}}
+.room{background:var(--card);border-radius:4px;padding:24px;border:2px solid var(--line);border-top:5px solid var(--peach)}
+.code{font:700 38px Oswald,sans-serif;letter-spacing:.16em;color:var(--mint)}
+.vote{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin:14px 0}
+.vote button{grid-column:1/-1;text-align:left;border:0;background:none;color:var(--ink);font:600 17px Oswald,sans-serif;letter-spacing:.03em;cursor:pointer;padding:0}
+.vote .bar{grid-column:1;margin:0;height:12px}
+.vote span{font-weight:700}
+.win{color:var(--peach)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.feat div{background:var(--card);border-radius:3px;padding:18px;border-top:3px solid var(--peach)}
+.feat h3{font-size:21px;margin-bottom:4px;text-transform:uppercase}.feat p{margin:0;color:var(--mute);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.stack span{border:2px solid var(--mint);color:var(--mint);border-radius:3px;padding:4px 14px;font-weight:700;font-size:14px}
+footer{padding:36px 0 44px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+nav a.btn{color:var(--on)}
+nav a.btn:hover,nav a.btn.active{color:var(--on)}
+.field{width:100%;border-radius:3px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 16px;font:inherit;margin-bottom:14px}
+.field:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+
+html{background:var(--bg)}
+section.alt{background:rgba(18,23,28,.72)!important;backdrop-filter:blur(2px)}
+
+#wall,#wallfade{position:fixed;z-index:-1;pointer-events:none}
+#wall{inset:-22%;display:flex;flex-direction:column;justify-content:center;gap:14px;transform:rotate(-8deg);opacity:.5;overflow:hidden}
+#wallfade{inset:0;background:radial-gradient(ellipse at 28% 32%,rgba(10,13,16,.88),rgba(10,13,16,.45) 60%),linear-gradient(180deg,rgba(10,13,16,.72),rgba(10,13,16,.6) 45%,rgba(10,13,16,.92))}
+.wrow{display:flex;gap:14px;width:max-content}
+.wt{flex:none;width:130px;height:190px;border-radius:4px;border-bottom:4px solid var(--peach);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#f2f4f6}
+.wt i{position:absolute;top:38px;left:0;right:0;text-align:center;font-size:58px;font-style:normal;opacity:.35;filter:grayscale(1)}
+.wt span{font:700 15px/1.05 Oswald,sans-serif;text-transform:uppercase}
+.wt b{position:absolute;top:8px;right:8px;background:var(--peach);color:var(--on);font:700 11px Barlow,sans-serif;padding:1px 6px;border-radius:2px}
+@media(max-width:600px){.wt{width:100px;height:146px}.wt i{font-size:44px;top:28px}.wt span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.wrow{animation:none!important}}
+
+.gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:22px 0 10px}
+.gcard{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:18px 14px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s;border-top:4px solid var(--peach)}
+.gcard:hover{transform:translateY(-4px);border-color:var(--peach)}
+.gcard[aria-pressed="true"]{background:var(--peach);color:var(--on);border-color:var(--peach)}
+.gcard .ge{font-size:34px;display:block;filter:grayscale(1)}
+.gcard h3{font-size:21px;text-transform:uppercase;margin-top:6px}
+.gcard small{font-weight:600;color:var(--mute)}
+.gcard[aria-pressed="true"] small{color:var(--on)}
+
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.poster.has-img .em{display:none}
+.poster.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 28%,rgba(0,0,0,.88));z-index:0}
+.poster>div:not(.em){position:relative;z-index:1}
+.star{z-index:1}
+
+.poster.has-svg::after{display:none}
+.poster.has-svg>div:not(.em),.poster.has-svg .star{display:none}
+.poster{cursor:pointer}
+nav a:not(.logo){font-size:15px}
+nav a.btn{padding:9px 16px!important;font-size:14px!important;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div><div id="wallfade" aria-hidden="true"></div>
+<div class="wrap">
+<nav>
+  <a class="logo" href="index.html">CineSuggest</a>
+  <a href="index.html">Browse</a>
+  <a href="genres.html" class="active">Genres</a>
+  <a href="tonight.html">Tonight</a>
+  <a href="also-liked.html">Also liked</a>
+  <a href="group-watch.html">Group watch</a>
+  <a href="about.html">About</a>
+  <a class="btn" href="login.html">SIGN IN</a>
+</nav>
+</div>
+<div class="wrap">
+<header class="pagehead" id="top">
+  <h2>Browse by genre</h2>
+  <p class="sub">Pick a genre to see its movies. You can also narrow it down by mood or occasion.</p>
+</header>
+<div class="gtiles" id="gtiles"></div>
+<div class="filters" id="mood">
+  <div class="frow"><b>Mood</b>
+    <button class="chip" aria-pressed="false" data-k="mood" data-v="feel-good">Feel-good</button>
+    <button class="chip" aria-pressed="false" data-k="mood" data-v="light">Light-hearted</button>
+    <button class="chip" aria-pressed="false" data-k="mood" data-v="intense">Intense</button></div>
+  <div class="frow"><b>Occasion</b>
+    <button class="chip" aria-pressed="false" data-k="occ" data-v="family">Family night</button>
+    <button class="chip" aria-pressed="false" data-k="occ" data-v="late">Late-night watch</button>
+    <button class="chip" aria-pressed="false" data-k="occ" data-v="short">⏱Under 2 hours</button></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<div style="text-align:center;margin:22px 0"><button class="btn" id="more" type="button" hidden></button></div>
+</div>
+<footer><div class="wrap">
+  CineSuggest · Built by Saransh Gupta, Shivesh Tiwari and Rushil Chauhan · Guided by Panam Shah<br>
+  IMCA Integrated Programme, Lokjagruti Kendra University, Ahmedabad
+</div></footer>
+<script src="api/boot.php"></script>
+<script src="cs.js"></script>
+<script>
+const GE={Action:'💥',Adventure:'🧭',Animation:'🎨',Comedy:'😂',Crime:'🕵️',Documentary:'🎥',Drama:'🎭',Family:'👨‍👩‍👧',Fantasy:'🧙',Horror:'👻',Mystery:'🔍',Romance:'💕','Sci-Fi':'🚀',Thriller:'😱'};
+const st={mood:null,occ:null,genre:decodeURIComponent(location.hash.slice(1))||null};
+const grid=document.getElementById('grid'),cnt=document.getElementById('count'),tiles=document.getElementById('gtiles');
+const genres=[...new Set(M.map(m=>m[2]))].sort();
+if(!genres.includes(st.genre))st.genre=null;
+tiles.innerHTML=genres.map(g=>`<button class="gcard" aria-pressed="${g===st.genre}" data-g="${g}"><span class="ge">${GE[g]||'🎬'}</span><h3>${g}</h3><small>${M.filter(m=>m[2]===g).length} movie${M.filter(m=>m[2]===g).length>1?'s':''}</small></button>`).join('');
+let shown=24,lastKey='';
+function render(){
+  const key=JSON.stringify([st.genre,st.mood,st.occ]);if(key!==lastKey){shown=24;lastKey=key;}
+  const r=M.filter(m=>(!st.genre||m[2]===st.genre)&&(!st.mood||m[4].includes(st.mood))&&(!st.occ||m[5].includes(st.occ))).sort((a,b)=>b[3]-a[3]);
+  cnt.textContent=(st.genre?st.genre+': ':'All genres: ')+r.length+(r.length===1?' movie':' movies');
+  const liked=CS.list();
+  grid.innerHTML=r.length?r.slice(0,shown).map((m,i)=>cardHtml(m,i,liked)).join(''):'<div class="empty">Nothing matches yet. Clear a filter or pick another genre.</div>';
+  const more=document.getElementById('more');more.hidden=r.length<=shown;more.textContent='SHOW MORE ('+(r.length-shown)+' left)';
+}
+tiles.querySelectorAll('.gcard').forEach(c=>c.onclick=()=>{
+  const on=c.getAttribute('aria-pressed')==='true';
+  tiles.querySelectorAll('.gcard').forEach(x=>x.setAttribute('aria-pressed','false'));
+  st.genre=on?null:c.dataset.g;if(!on)c.setAttribute('aria-pressed','true');
+  history.replaceState(null,'',st.genre?'#'+encodeURIComponent(st.genre):location.pathname);render();});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  const k=c.dataset.k,on=c.getAttribute('aria-pressed')==='true';
+  document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed','false'));
+  st[k]=on?null:c.dataset.v;if(!on)c.setAttribute('aria-pressed','true');render();});
+wireCards(grid,()=>render());
+document.getElementById('more').onclick=()=>{shown+=24;render();};
+MoviePopup.onLikeChange(()=>render());
+render();
+</script>
+<script>
+/* movie poster wall (OTT style) */
+(function(){
+const D=[["3 Idiots","🎓",330,"8.4"],["Zindagi Na Milegi Dobara","🏖️",190,"8.1"],["Andhadhun","🎹",270,"8.2"],["Coco","💀",20,"8.4"],["Inception","🌀",250,"8.8"],["Interstellar","🚀",225,"8.7"],["Parasite","🏠",350,"8.5"],["Spider-Verse","🕷️",300,"8.4"],["The Dark Knight","🦇",265,"9.0"],["Paddington 2","🧸",35,"7.8"],["Inside Out","🧠",45,"8.1"],["Grand Budapest Hotel","🏨",15,"8.1"]];
+const wall=document.getElementById('wall');
+for(let r=0;r<9;r++){
+  const row=document.createElement('div');row.className='wrow'+(r%2?' rev':'');
+  row.style.transform='translateX(-'+((r*53)%144)+'px)';
+  let h='';
+  for(let k=0;k<2;k++)for(let i=0;i<D.length;i++){const d=D[(i+r*5)%D.length];
+    h+='<div class="wt" style="background:linear-gradient(160deg,hsl('+d[2]+' 28% 30%),hsl('+(d[2]+20)+' 30% 10%))"><b>⭐ '+d[3]+'</b><i>'+d[1]+'</i><span>'+d[0]+'</span></div>';}
+  row.innerHTML=h;wall.appendChild(row);
+}
+})();
+</script>
+</body></html>
